@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s / blimmy",
   },
   description:
-    "Siriphanaphorn Sirikun. Computer Science, cybersecurity, and IT audit. Explore competition achievements, systems projects, and a growing security research archive.",
+    "Siriphanaphorn Sirikun. Computer Science, cybersecurity, and IT audit. Explore professional experience, systems projects, competition achievements, and credentials.",
   openGraph: {
     title: "blimmy",
     description: "Breaking Systems. Building Better Ones.",

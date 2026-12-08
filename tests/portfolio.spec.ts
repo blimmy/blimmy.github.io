@@ -1,47 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("resume content, safe terminal, history, autocomplete and clear", async ({
-  page,
-}) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "hi, my name is blimmy", exact: true }),
-  ).toBeVisible();
-  const input = page.getByRole("textbox", { name: "Terminal command" });
-  await input.fill("whoami");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toContainText("Siriphanaphorn Sirikun");
-  await input.fill("ach");
-  await input.press("Tab");
-  await expect(input).toHaveValue("achievements");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toContainText("163 / 1,602");
-  await input.press("ArrowUp");
-  await expect(input).toHaveValue("achievements");
-  await input.press("ArrowUp");
-  await expect(input).toHaveValue("whoami");
-  await input.press("ArrowDown");
-  await expect(input).toHaveValue("achievements");
-  await input.press("ArrowDown");
-  await expect(input).toHaveValue("");
-  await input.fill("<script>alert(1)</script>");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toContainText(
-    "Command not found: <script>",
-  );
-  await input.fill("cat resume.txt");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toContainText("ACIS Professional Center");
-  await expect(page.getByRole("log")).toContainText("blimmyw@gmail.com");
-  await input.fill("clear");
-  await input.press("Enter");
-  await expect(page.getByRole("log")).toBeEmpty();
-  expect(errors).toEqual([]);
-});
-test("credentials filtering, accessible modal and research filters", async ({
+test("credentials filtering and accessible modal", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -64,21 +23,6 @@ test("credentials filtering, accessible modal and research filters", async ({
   ).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).not.toBeVisible();
-  const research = page.locator("#research");
-  await research
-    .getByRole("button", { name: "Cryptography", exact: true })
-    .click();
-  await expect(research).toContainText("Research in progress.");
-  await research.getByRole("button", { name: "Reset filters" }).click();
-  await expect(
-    research.getByRole("link", { name: /Inside the investigation/ }),
-  ).toBeVisible();
-  await page
-    .getByRole("textbox", { name: "Search research" })
-    .fill("no matching record");
-  await expect(research).toContainText("No matching records.");
-  await page.getByRole("button", { name: "C/C++", exact: true }).click();
-  await expect(page.locator("#skill-evidence-code")).toBeVisible();
 });
 test("MDX detail has static content, expandable explanation and code copy", async ({
   page,

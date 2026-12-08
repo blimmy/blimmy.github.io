@@ -90,19 +90,6 @@ export function startCinematicMotion() {
         )
         .to(".hero-bottom", { y: -12, ease: "none", duration: 1 }, 0);
 
-      gsap.fromTo(
-        ".identity-statement",
-        { x: 24 },
-        {
-          x: 0,
-          scrollTrigger: {
-            trigger: "#about",
-            start: "top 85%",
-            end: "top 25%",
-            scrub: true,
-          },
-        },
-      );
       gsap.utils.toArray<HTMLElement>(".achievement-row").forEach((row) => {
         gsap.fromTo(
           row.querySelector(".achievement-rank"),

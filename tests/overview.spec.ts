@@ -61,10 +61,6 @@ test("the default view exposes hiring essentials and keeps projects readable", a
   await expect(
     hero.getByRole("link", { name: /Download resume/ }),
   ).toHaveAttribute("download", "");
-  await expect(page.locator("#about")).toContainText("Expected 2027");
-  await expect(page.locator("#about")).toContainText(
-    "ACIS Professional Center",
-  );
   await expect(page.locator(".project-role")).toHaveCount(3);
   await expect(page.locator("#projects details[open]")).toHaveCount(0);
   await page
@@ -86,7 +82,7 @@ test("the default view exposes hiring essentials and keeps projects readable", a
     sections.indexOf("projects"),
   );
   expect(sections.indexOf("projects")).toBeLessThan(
-    sections.indexOf("terminal"),
+    sections.indexOf("contact"),
   );
 });
 

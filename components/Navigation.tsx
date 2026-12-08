@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { ArrowDownToLine, Menu, X, ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 const links = [
-  ["about", "Overview"],
   ["experience", "Experience"],
   ["projects", "Projects"],
   ["achievements", "Achievements"],

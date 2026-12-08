@@ -13,16 +13,12 @@ import { visible } from "@/lib/content";
 import Navigation from "@/components/Navigation";
 import MotionSystem from "@/components/MotionSystem";
 import Orb from "@/components/Orb";
-import Terminal from "@/components/Terminal";
 import Certificates from "@/components/Certificates";
-import ResearchArchive from "@/components/ResearchArchive";
 import ProjectGallery from "@/components/ProjectGallery";
-import Skills from "@/components/Skills";
 import "./portfolio.css";
 export default function Home() {
   const records = visible(achievements);
   const featured = records.find((a) => a.id === "tctt");
-  const internship = visible(experience).find((e) => e.id === "acis");
   return (
     <>
       <Navigation />
@@ -77,89 +73,15 @@ export default function Home() {
             <span>
               {profile.education.degree} / {profile.education.graduation}
             </span>
-            <a href="#about">
-              QUICK OVERVIEW <ArrowDown size={14} />
+            <a href="#experience">
+              VIEW EXPERIENCE <ArrowDown size={14} />
             </a>
           </div>
-        </section>
-        <section
-          className="identity section-pad"
-          id="about"
-          aria-labelledby="overview-title"
-        >
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">02 / PROFILE OVERVIEW</span>
-              <h2 className="identity-statement" id="overview-title">
-                The short <span className="serif">version.</span>
-              </h2>
-            </div>
-            <div className="overview-links">
-              <a className="text-link" href="#projects">
-                Selected projects <ArrowUpRight size={16} />
-              </a>
-              <a className="text-link" href="#skills">
-                Skills & tools <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-          <div className="overview-grid">
-            {internship && (
-              <article className="overview-card">
-                <span className="eyebrow">PROFESSIONAL EXPERIENCE</span>
-                <h3>{internship.role}</h3>
-                <p>{internship.organization}</p>
-                <p className="overview-detail">
-                  Building a web application for auditors and translating
-                  consultant needs into application features.
-                </p>
-                <a className="text-link" href="#experience">
-                  View experience <ArrowUpRight size={16} />
-                </a>
-              </article>
-            )}
-            <article className="overview-card">
-              <span className="eyebrow">
-                EDUCATION / {profile.education.graduation}
-              </span>
-              <h3>{profile.education.degree}</h3>
-              <p>{profile.education.institution}</p>
-              <details>
-                <summary>
-                  Relevant coursework <span>+</span>
-                </summary>
-                <ul>
-                  {profile.education.coursework.map((course) => (
-                    <li key={course}>{course}</li>
-                  ))}
-                </ul>
-              </details>
-            </article>
-            {featured && (
-              <article className="overview-card overview-award">
-                <span className="eyebrow">
-                  COMPETITION HIGHLIGHT / {featured.year}
-                </span>
-                <h3>{featured.placement}</h3>
-                <p>{featured.title}</p>
-                <p className="overview-detail">{featured.category}</p>
-                <a className="text-link" href="#achievements">
-                  View achievements <ArrowUpRight size={16} />
-                </a>
-              </article>
-            )}
-          </div>
-          <details className="overview-about">
-            <summary>
-              More about me <span>+</span>
-            </summary>
-            <p>{profile.about}</p>
-          </details>
         </section>
         <section className="experience section-pad" id="experience">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">03 / EXPERIENCE & LEADERSHIP</span>
+              <span className="eyebrow">02 / EXPERIENCE & LEADERSHIP</span>
               <h2>
                 Experience &<br />
                 <span className="serif">leadership.</span>
@@ -200,7 +122,7 @@ export default function Home() {
         <section className="achievements section-pad" id="achievements">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">05 / COMPETITIONS & RECOGNITION</span>
+              <span className="eyebrow">04 / COMPETITIONS & RECOGNITION</span>
               <h2>
                 Competition
                 <br />
@@ -302,30 +224,10 @@ export default function Home() {
               ))}
           </div>
         </section>
-        <section className="capabilities section-pad" id="skills">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">06 / SKILLS & TOOLS</span>
-              <h2>
-                Skills in
-                <br />
-                <span className="serif">practice.</span>
-              </h2>
-            </div>
-            <p>
-              Click a skill to explore its context.
-              <br />
-              Built through coursework,
-              <br />
-              projects, and competition.
-            </p>
-          </div>
-          <Skills />
-        </section>
         <section className="credentials section-pad" id="certificates">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">07 / TRAINING & CREDENTIALS</span>
+              <span className="eyebrow">05 / TRAINING & CREDENTIALS</span>
               <h2>
                 Certificates &<br />
                 <span className="serif">training.</span>
@@ -341,66 +243,9 @@ export default function Home() {
           </div>
           <Certificates />
         </section>
-        <section className="research dark section-pad" id="research">
-          <div className="section-top mono">
-            <span>08 / SECURITY RESEARCH</span>
-            <span>
-              <i className="status-dot" /> ARCHIVE INITIALIZING
-            </span>
-          </div>
-          <div className="section-heading">
-            <div>
-              <h2>
-                FIELD
-                <br />
-                <span className="outline">NOTES</span>
-                <span className="pink">_</span>
-              </h2>
-            </div>
-            <div className="research-intro">
-              <span className="mono">[ PUBLIC RESEARCH DATABASE ]</span>
-              <p>
-                Follow the evidence.
-                <br />
-                Understand the exploit.
-                <br />
-                Document the lesson.
-              </p>
-              <span className="mono muted">
-                CTF WRITEUPS / TECHNICAL INVESTIGATIONS
-              </span>
-            </div>
-          </div>
-          <ResearchArchive />
-        </section>
-        <section className="terminal-section dark section-pad" id="terminal">
-          <div className="terminal-layout">
-            <div>
-              <span className="eyebrow">09 / EXPLORE A LITTLE MORE</span>
-              <h2>
-                Meet me
-                <br />
-                at the <span className="serif pink">prompt.</span>
-              </h2>
-              <p>
-                Try a command or a shortcut below. You can also find everything
-                in the sections above.
-              </p>
-              <a href="#contact" className="text-link">
-                Get in touch <ArrowDown size={15} />
-              </a>
-              <div className="terminal-side-note mono">
-                <span>01</span> NO SECRET HANDSHAKE REQUIRED.
-                <br />
-                JUST A LITTLE CURIOSITY.
-              </div>
-            </div>
-            <Terminal />
-          </div>
-        </section>
         <section className="contact dark section-pad" id="contact">
           <div className="section-top mono">
-            <span>10 / START A CONVERSATION</span>
+            <span>06 / START A CONVERSATION</span>
             <span>END OF ARCHIVE. BEGINNING OF SOMETHING ELSE.</span>
           </div>
           <h2 className="contact-title">

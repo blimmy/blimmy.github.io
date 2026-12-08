@@ -49,9 +49,9 @@ export default async function WriteupPage({
     <>
       <Navigation />
       <main className="writeup-page section-pad" id="main">
-        <a className="text-link" href="/#research">
+        <a className="text-link" href="/#home">
           <ArrowLeft size={16} />
-          Back to the archive
+          Back to home
         </a>
         <header className="writeup-header">
           <span className="eyebrow">
@@ -92,7 +92,7 @@ export default async function WriteupPage({
         )}
         <footer className="writeup-footer mono">
           <span>&gt; end_of_record</span>
-          <a href="/#research">RETURN TO ARCHIVE ↗</a>
+          <a href="/#home">RETURN TO HOME ↗</a>
         </footer>
       </main>
     </>

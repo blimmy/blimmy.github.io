@@ -68,7 +68,7 @@ export default function ProjectGallery() {
     <div className="project-scene">
       <div className="section-heading project-heading">
         <div>
-          <span className="eyebrow">04 / SELECTED PROJECTS</span>
+          <span className="eyebrow">03 / SELECTED PROJECTS</span>
           <h2>
             Selected
             <br />
