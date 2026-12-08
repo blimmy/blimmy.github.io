@@ -40,7 +40,6 @@ export default function Navigation() {
       >
         blimmy<span aria-hidden="true">✳</span>
       </a>
-      <span className="header-caption mono">SECURITY / SYSTEMS / PEOPLE</span>
       <nav
         aria-label="Main navigation"
         id="main-navigation"
